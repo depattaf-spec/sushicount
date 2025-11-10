@@ -1,100 +1,166 @@
-import React, { useState, useEffect } from 'react';
-
-export default function SushiCounter() {
-  const [myCount, setMyCount] = useState(0);
-  const [herCount, setHerCount] = useState(0);
-  
-  const handleMyClick = () => {
-    setMyCount(prev => prev + 1);
-  };
-  
-  const handleHerClick = () => {
-    setHerCount(prev => prev + 1);
-  };
-  
-  const handleReset = () => {
-    setMyCount(0);
-    setHerCount(0);
-  };
-  
-  const total = myCount + herCount;
-  const myPercentage = total > 0 ? Math.round((myCount / total) * 100) : 50;
-  
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-500 to-purple-800 flex items-center justify-center p-6">
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8">
-        <h1 className="text-4xl font-bold text-center mb-2 text-gray-800">
-          🍣 Sushi Counter
-        </h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sushi Counter 🍣</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         
-        <p className="text-center text-gray-600 mb-8 text-sm">
-          Total: {total} pieces
-        </p>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
         
-        {/* Your Counter */}
-        <div className="mb-6 bg-gray-50 rounded-2xl p-5">
-          <div className="flex justify-between items-center mb-3">
-            <h2 className="text-xl font-semibold text-gray-800">You</h2>
-            <span className="text-4xl font-bold text-purple-600">
-              {myCount}
-            </span>
-          </div>
-          
-          <button
-            onClick={handleMyClick}
-            className="w-full py-6 text-6xl bg-white border-4 border-purple-600 rounded-xl hover:bg-purple-50 active:scale-95 transition-all shadow-lg hover:shadow-xl"
-          >
-            🍣
-          </button>
-          <p className="text-center mt-2 text-gray-500 text-xs">
-            Nigiri
-          </p>
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        
+        .count-display {
+            font-size: 120px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 30px 0;
+            line-height: 1;
+        }
+        
+        .button-container {
+            margin: 40px 0;
+        }
+        
+        .sushi-button {
+            width: 100%;
+            padding: 30px;
+            font-size: 80px;
+            background: white;
+            border: 5px solid #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .sushi-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .label {
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .reset-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            background: white;
+            color: #dc3545;
+            border: 3px solid #dc3545;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-top: 30px;
+        }
+        
+        .reset-button:hover {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍣 Sushi Counter</h1>
+        <p class="subtitle">Tap to count each piece</p>
+        
+        <div class="count-display" id="count">0</div>
+        
+        <div class="button-container">
+            <button class="sushi-button" id="sushiButton" onclick="addSushi()">
+                🍣
+            </button>
+            <p class="label">TAP TO COUNT</p>
         </div>
         
-        {/* Her Counter */}
-        <div className="mb-6 bg-gray-50 rounded-2xl p-5">
-          <div className="flex justify-between items-center mb-3">
-            <h2 className="text-xl font-semibold text-gray-800">Her</h2>
-            <span className="text-4xl font-bold text-pink-600">
-              {herCount}
-            </span>
-          </div>
-          
-          <button
-            onClick={handleHerClick}
-            className="w-full py-6 text-6xl bg-white border-4 border-pink-600 rounded-xl hover:bg-pink-50 active:scale-95 transition-all shadow-lg hover:shadow-xl"
-          >
-            🍱
-          </button>
-          <p className="text-center mt-2 text-gray-500 text-xs">
-            Uramaki
-          </p>
-        </div>
-        
-        {/* Progress Bar */}
-        {total > 0 && (
-          <div className="mb-5 p-4 bg-gray-50 rounded-xl">
-            <div className="flex justify-between mb-2 text-sm text-gray-600">
-              <span>You: {myPercentage}%</span>
-              <span>Her: {100 - myPercentage}%</span>
-            </div>
-            <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-purple-600 transition-all duration-300 ease-out"
-                style={{ width: `${myPercentage}%` }}
-              />
-            </div>
-          </div>
-        )}
-        
-        {/* Reset Button */}
-        <button
-          onClick={handleReset}
-          className="w-full py-3 text-sm font-semibold text-red-600 border-2 border-red-600 rounded-lg hover:bg-red-600 hover:text-white transition-all"
-        >
-          Reset Counters
-        </button>
-      </div>
+        <button class="reset-button" onclick="resetCount()">Reset Counter</button>
     </div>
-  );
-}
+    
+    <script>
+        let count = 0;
+        
+        // Load saved count from localStorage
+        window.onload = function() {
+            const savedCount = localStorage.getItem('sushiCount');
+            if (savedCount) {
+                count = parseInt(savedCount);
+                updateDisplay();
+            }
+        };
+        
+        function addSushi() {
+            count++;
+            updateDisplay();
+            saveCount();
+            
+            // Haptic feedback on mobile
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+            
+            // Animation
+            const button = document.getElementById('sushiButton');
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 100);
+        }
+        
+        function resetCount() {
+            if (confirm('Reset counter to 0?')) {
+                count = 0;
+                updateDisplay();
+                saveCount();
+            }
+        }
+        
+        function updateDisplay() {
+            document.getElementById('count').textContent = count;
+        }
+        
+        function saveCount() {
+            localStorage.setItem('sushiCount', count);
+        }
+    </script>
+</body>
+</html>
